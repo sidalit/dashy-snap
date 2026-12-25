@@ -5,41 +5,38 @@ title: Dashy
 icon: snap/gui/dashy.png
 summary: Self-hosted dashboard for your homelab services and links
 description: |
-  Dashy is a self-hosted start page for your services and bookmarks. It
-  shows each item with an icon, its status and optional widgets, and
-  supports themes, multiple pages, search, keyboard shortcuts and an
-  in-browser config editor.
+  Dashy is a self-hosted start page for your services and bookmarks. It shows
+  each item with an icon, its status and optional widgets, and supports
+  themes, multiple pages, search, keyboard shortcuts and an in-browser config
+  editor.
 
   **Getting started**
 
-  The service starts right after installation and listens on
-  127.0.0.1:4000 (this machine only). Open http://localhost:4000.
+  The service starts after installation on `http://127.0.0.1:4000`. The
+  dashboard is configured in /var/snap/dashy/common/user-data/conf.yml, which
+  you can edit by hand or from the web interface.
 
-  The dashboard is configured in
-  /var/snap/dashy/common/user-data/conf.yml, which you can edit by hand
-  or from the web interface. Changes saved from the web interface are
-  backed up to /var/snap/dashy/common/user-data/config-backups.
+  **Settings**
 
   To open it to your network:
 
      sudo snap set dashy host=0.0.0.0
 
-  **Settings**
+  To change the port or ask for a password:
 
-     sudo snap set dashy port=4000 host=127.0.0.1
+     sudo snap set dashy port=4000
      sudo snap set dashy http-auth=true
 
-  **Ping checks**
+  For HTTPS, place dashy-pub.pem and dashy-priv.key in
+  /var/snap/dashy/common/ssl and restart the service. HTTPS is then served on
+  port 4001 (ssl-port).
 
-  Status checks over HTTP work out of the box. Ping checks
-  (pingCheckEnabled) need raw ICMP sockets; to allow them, run:
+  **Access**
+
+  Status checks over HTTP work without any connection. To allow ping checks
+  (pingCheckEnabled), run:
 
      sudo snap connect dashy:network-observe
-
-  **HTTPS**
-
-  Place dashy-pub.pem and dashy-priv.key in /var/snap/dashy/common/ssl and
-  restart the service. HTTPS is then served on port 4001 (ssl-port).
 license: MIT
 grade: stable
 confinement: strict
